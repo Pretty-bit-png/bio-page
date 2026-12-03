@@ -60,27 +60,49 @@ if (grid) {
 filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         displayProjects(button.dataset.filter);
+
+        filterButtons.forEach(function (filterButton) {
+            filterButton.classList.remove("active");
+        });
+
+        button.classList.add("active");
     });
 });
 
 const form = document.querySelector("#contactForm");
-const message = document.querySelector("#formMessage");
+const statusMessage = document.querySelector("#formMessage");
 
-if (form && message) {
+const messageInput = document.querySelector("#message");
+const characterCount = document.querySelector("#characterCount");
+
+if (form && statusMessage) {
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
         const name = document.querySelector("#name").value.trim();
-        const text = document.querySelector("#message").value.trim();
+        const text = messageInput.value.trim();
 
         if (name === "" || text.length < 10) {
-            message.textContent = "Please enter your name and a message of at least 10 characters.";
+            statusMessage.textContent =
+                "Please enter your name and a message of at least 10 characters.";
             return;
         }
 
-        message.textContent = "Thanks, " + name + "! Your message was received.";
+        statusMessage.textContent =
+            "Thanks, " + name + "! Your message was received.";
 
         form.reset();
+
+        if (characterCount) {
+            characterCount.textContent = "Characters: 0";
+        }
+    });
+}
+
+if (messageInput && characterCount) {
+    messageInput.addEventListener("input", function () {
+        characterCount.textContent =
+            "Characters: " + messageInput.value.length;
     });
 }
 
